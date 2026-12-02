@@ -46,3 +46,14 @@ body:has([data-home-stage="active"]) [data-home-secondary] {
   opacity: 0.52;
   filter: saturate(0.88);
 }
+
+[data-player-follow] {
+  transition:
+    opacity var(--duration-base) var(--ease-out-expo),
+    filter var(--duration-base) var(--ease-out-expo);
+}
+
+body:has([data-player-stage="wage"]) [data-player-follow] {
+  opacity: 0.48;
+  filter: saturate(0.88);
+}

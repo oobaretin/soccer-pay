@@ -24,6 +24,11 @@ import { CURRENT_SEASON } from "@/lib/queries/load-roster";
 import { seasonStatsHasFigures } from "@/lib/stats-display";
 import { pageTitleFull } from "@/lib/brand";
 import { getSiteUrl } from "@/lib/site-url";
+import {
+  PlayerSpreadHero,
+  PlayerSpreadReveal,
+  PlayerSpreadStage,
+} from "@/components/player/PlayerSpreadMotion";
 
 type Params = Promise<{ slug: string }>;
 
@@ -103,9 +108,9 @@ async function PlayerContent({ params }: { params: Params }) {
   ];
 
   return (
-    <div className="space-y-8">
+    <PlayerSpreadStage>
       <PlayerJsonLd player={player} contract={contract} />
-      <div className="space-y-3">
+      <PlayerSpreadHero>
         <Breadcrumbs items={breadcrumbs} />
         <p className="text-sm text-zinc-500">
           {club ? (
@@ -128,6 +133,9 @@ async function PlayerContent({ params }: { params: Params }) {
           />
           <h1 className="display">{player.name} salary</h1>
         </div>
+      </PlayerSpreadHero>
+
+      <div id="player-wage-hero" className="space-y-3">
         {contract && hasPublishedWage ? (
           <div className="space-y-2 rounded-xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
             <div className="flex flex-wrap items-center gap-2">
@@ -186,17 +194,10 @@ async function PlayerContent({ params }: { params: Params }) {
             message="We don’t have a published figure for this player yet. Check back after the next data update."
           />
         )}
-        {contract ? <SourceCitation contract={contract} /> : null}
-        <Link
-          href={`/compare?a=${encodeURIComponent(player.slug)}`}
-          className="inline-block text-sm font-medium text-emerald-700 hover:underline dark:text-emerald-400"
-        >
-          Compare with another player →
-        </Link>
       </div>
 
       {contract ? (
-        <section className="grid gap-4 sm:grid-cols-2">
+        <PlayerSpreadReveal className="grid gap-4 sm:grid-cols-2">
           <StatCard
             label="Contract ends"
             value={formatDate(contract.contract_end)}
@@ -208,11 +209,11 @@ async function PlayerContent({ params }: { params: Params }) {
               hint="Weeks left × weekly wage — not guaranteed pay"
             />
           ) : null}
-        </section>
+        </PlayerSpreadReveal>
       ) : null}
 
       {stats && seasonStatsHasFigures(stats) ? (
-        <section className="space-y-3">
+        <PlayerSpreadReveal className="space-y-3">
           <h2 className="text-lg font-semibold">{stats.season} stats</h2>
           <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             <MiniStat label="Apps" value={stats.appearances} />
@@ -263,15 +264,27 @@ async function PlayerContent({ params }: { params: Params }) {
               </li>
             </ul>
           </div>
-        </section>
+        </PlayerSpreadReveal>
       ) : (
-        <p className="text-sm text-zinc-500">
-          No {CURRENT_SEASON} stats on file yet.
-        </p>
+        <PlayerSpreadReveal>
+          <p className="text-sm text-zinc-500">
+            No {CURRENT_SEASON} stats on file yet.
+          </p>
+        </PlayerSpreadReveal>
       )}
 
+      <PlayerSpreadReveal className="space-y-3">
+        {contract ? <SourceCitation contract={contract} /> : null}
+        <Link
+          href={`/compare?a=${encodeURIComponent(player.slug)}`}
+          className="inline-block text-sm font-medium text-emerald-700 hover:underline dark:text-emerald-400"
+        >
+          Compare with another player →
+        </Link>
+      </PlayerSpreadReveal>
+
       {contracts.length > 1 ? (
-        <section className="space-y-3">
+        <PlayerSpreadReveal className="space-y-3">
           <h2 className="text-lg font-semibold">Wage history on file</h2>
           <ul className="divide-y rounded-lg border border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
             {contracts.map((c) => (
@@ -296,9 +309,9 @@ async function PlayerContent({ params }: { params: Params }) {
               </li>
             ))}
           </ul>
-        </section>
+        </PlayerSpreadReveal>
       ) : null}
-    </div>
+    </PlayerSpreadStage>
   );
 }
 
