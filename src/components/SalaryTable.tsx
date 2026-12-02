@@ -23,6 +23,7 @@ import {
   type PayPeriod,
 } from "@/lib/table-url-state";
 import type { SalaryTableRow, TableSortKey } from "@/lib/types";
+import { PlayerSalaryMobileCardList } from "@/components/player/PlayerSalaryMobileCard";
 import { PlayerPhoto } from "./PlayerPhoto";
 import { WageStatusBadge } from "./WageStatusBadge";
 
@@ -146,6 +147,19 @@ function SalaryTableInner({ rows, urlBasePath = "/" }: Props) {
   const weeklyEmphasis = period === "weekly";
   const annualEmphasis = period === "annual";
   const [displayOptionsOpen, setDisplayOptionsOpen] = useState(false);
+  const [expandedPlayerId, setExpandedPlayerId] = useState<string | null>(
+    null,
+  );
+
+  useEffect(() => {
+    setExpandedPlayerId(null);
+  }, [query]);
+
+  function toggleMobileCard(playerId: string) {
+    setExpandedPlayerId((current) =>
+      current === playerId ? null : playerId,
+    );
+  }
 
   const displayOptions = (
     <>
@@ -244,7 +258,7 @@ function SalaryTableInner({ rows, urlBasePath = "/" }: Props) {
         <div className="hidden space-y-2 pt-1 md:block">{displayOptions}</div>
       </div>
 
-      <div className="space-y-2 md:hidden">
+      <div className="md:hidden">
         {visible.length === 0 ? (
           <p className="rounded-xl border border-zinc-200 bg-white px-4 py-8 text-center text-sm text-zinc-500 dark:border-zinc-800 dark:bg-zinc-950">
             {rows.length === 0
@@ -263,70 +277,16 @@ function SalaryTableInner({ rows, urlBasePath = "/" }: Props) {
               )}
           </p>
         ) : (
-          visible.map((row, index) => (
-            <Link
-              key={row.playerId}
-              href={`/players/${row.slug}`}
-              className="block rounded-xl border border-zinc-200 bg-white p-4 shadow-sm transition hover:border-emerald-600/40 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-emerald-500/40"
-            >
-              <div className="flex items-start gap-3">
-                <span className="w-6 shrink-0 pt-1 text-sm tabular-nums text-zinc-500">
-                  {index + 1}
-                </span>
-                <PlayerPhoto
-                  name={row.name}
-                  photoUrl={row.photoUrl}
-                  size="sm"
-                />
-                <div className="min-w-0 flex-1">
-                  <p className="font-semibold text-zinc-900 dark:text-zinc-100">
-                    {row.name}
-                  </p>
-                  <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                    {row.clubName ?? "—"}
-                    {row.position ? ` · ${row.position}` : ""}
-                  </p>
-                  <div className="mt-2 flex flex-wrap items-center gap-2">
-                    {row.status ? (
-                      <WageStatusBadge status={row.status} />
-                    ) : null}
-                    <ContractTimingBadge contractEnd={row.contractEnd} />
-                  </div>
-                </div>
-              </div>
-              <div className="mt-3 grid grid-cols-2 gap-3 border-t border-zinc-100 pt-3 dark:border-zinc-800">
-                <div className="[&>div]:text-left">
-                  <p className="text-xs font-medium uppercase tracking-wide text-zinc-500">
-                    Weekly
-                  </p>
-                  <WageAmountCell
-                    amount={row.weeklyWageGbp}
-                    currency={row.currency}
-                    display={wageDisplay}
-                    emphasized={weeklyEmphasis}
-                  />
-                </div>
-                <div className="[&>div]:text-left">
-                  <p className="text-xs font-medium uppercase tracking-wide text-zinc-500">
-                    Annual
-                  </p>
-                  <WageAmountCell
-                    amount={row.annualWageGbp}
-                    currency={row.currency}
-                    display={wageDisplay}
-                    emphasized={annualEmphasis}
-                  />
-                </div>
-              </div>
-              {row.contractEnd ? (
-                <p className="mt-2 text-xs text-zinc-500">
-                  Contract ends {formatDate(row.contractEnd)}
-                </p>
-              ) : null}
-            </Link>
-          ))
+          <PlayerSalaryMobileCardList
+            rows={visible}
+            expandedPlayerId={expandedPlayerId}
+            onToggle={toggleMobileCard}
+            wageDisplay={wageDisplay}
+            weeklyEmphasis={weeklyEmphasis}
+            annualEmphasis={annualEmphasis}
+          />
         )}
-        <p className="text-xs text-zinc-500">{FX_DISCLAIMER}</p>
+        <p className="mt-2 text-xs text-zinc-500">{FX_DISCLAIMER}</p>
       </div>
 
       <div className="hidden max-w-full overflow-x-auto overscroll-x-contain rounded-xl border border-zinc-200 bg-white shadow-sm md:block dark:border-zinc-800 dark:bg-zinc-950">
