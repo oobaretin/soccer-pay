@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { ArticlesCardGrid } from "@/components/articles/ArticlesCardGrid";
+import { ArticlesIndexHero } from "@/components/articles/ArticlesIndexHero";
 import { PageHeader } from "@/components/PageHeader";
 import { articleDefinitions } from "@/content/article-definitions";
 import { getArticlePreview } from "@/lib/queries/get-article-data";
@@ -36,38 +37,24 @@ export default async function ArticlesIndexPage() {
     })),
   );
 
+  const cards = previews.map(({ article, preview }) => ({
+    slug: article.slug,
+    tag: article.tag,
+    title: article.title,
+    summary: article.summary,
+    rowCount: preview.rowCount,
+  }));
+
   return (
     <div className="space-y-8">
-      <PageHeader
-        title="Football salary rankings & analysis"
-        subtitle="Live lists built from our wage database — figures refresh when contracts are updated."
-        breadcrumbs={[{ label: "Salaries", href: "/" }, { label: "Articles" }]}
-      />
-      <ul className="grid gap-4 sm:grid-cols-2">
-        {previews.map(({ article, preview }) => (
-          <li key={article.slug}>
-            <Link
-              href={`/articles/${article.slug}`}
-              className="block rounded-xl border border-zinc-200 bg-white p-5 shadow-sm transition hover:border-emerald-900/20 dark:border-zinc-800 dark:bg-zinc-950"
-            >
-              <p className="text-xs font-medium uppercase tracking-wide text-emerald-800 dark:text-emerald-400">
-                {article.tag}
-              </p>
-              <h2 className="mt-1 text-lg font-semibold text-zinc-900 dark:text-zinc-50">
-                {article.title} 2026
-              </h2>
-              <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-                {article.summary}
-              </p>
-              {preview.rowCount > 0 ? (
-                <p className="mt-3 text-xs text-zinc-500">
-                  {preview.rowCount} players listed
-                </p>
-              ) : null}
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <ArticlesIndexHero>
+        <PageHeader
+          title="Football salary rankings & analysis"
+          subtitle="Live lists built from our wage database — figures refresh when contracts are updated."
+          breadcrumbs={[{ label: "Salaries", href: "/" }, { label: "Articles" }]}
+        />
+      </ArticlesIndexHero>
+      <ArticlesCardGrid items={cards} />
     </div>
   );
 }

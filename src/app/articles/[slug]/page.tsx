@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import {
+  ArticleHeroMotion,
+  ArticleRelatedLinksMotion,
+  ArticleSectionMotion,
+} from "@/components/articles/ArticleReadingMotion";
 import { ArticleJsonLd } from "@/components/ArticleJsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { ArticleRankedTable } from "@/components/ArticleRankedTable";
@@ -62,26 +67,25 @@ export default async function ArticlePage({ params }: { params: Params }) {
     <article className="mx-auto max-w-4xl space-y-6">
       <ArticleJsonLd article={article} dateModified={data.ok ? data.updatedAt : null} />
 
-      <PageHeader
-        title={headline}
-        subtitle={article.description}
-        breadcrumbs={[
-          { label: "Salaries", href: "/" },
-          { label: "Articles", href: "/articles" },
-          { label: article.title },
-        ]}
-        meta={
-          <>
-            <p className="text-xs font-medium uppercase tracking-wide text-emerald-800 dark:text-emerald-400">
+      <ArticleHeroMotion>
+        <PageHeader
+          title={headline}
+          subtitle={article.description}
+          breadcrumbs={[
+            { label: "Salaries", href: "/" },
+            { label: "Articles", href: "/articles" },
+            { label: article.title },
+          ]}
+          meta={
+            <p className="eyebrow text-emerald-800 dark:text-emerald-400">
               {article.tag}
             </p>
-          </>
-        }
-      />
-
-      <p className="max-w-2xl leading-relaxed text-zinc-700 dark:text-zinc-300">
-        {article.intro}
-      </p>
+          }
+        />
+        <p className="max-w-2xl leading-relaxed text-zinc-700 dark:text-zinc-300">
+          {article.intro}
+        </p>
+      </ArticleHeroMotion>
 
       {!data.ok ? (
         <StateMessage
@@ -97,7 +101,10 @@ export default async function ArticlePage({ params }: { params: Params }) {
       ) : (
         <div className="space-y-8">
           {data.sections.map((section) => (
-            <section key={section.leagueSlug ?? "main"} className="space-y-3">
+            <ArticleSectionMotion
+              key={section.leagueSlug ?? "main"}
+              className="space-y-3"
+            >
               {section.title ? (
                 <h2 className="text-xl font-semibold text-zinc-900 dark:text-zinc-50">
                   {section.leagueSlug ? (
@@ -113,33 +120,16 @@ export default async function ArticlePage({ params }: { params: Params }) {
                 </h2>
               ) : null}
               <ArticleRankedTable rows={section.rows} />
-            </section>
+            </ArticleSectionMotion>
           ))}
         </div>
       )}
 
-      <ArticleSourcingNote />
+      <ArticleSectionMotion>
+        <ArticleSourcingNote />
+      </ArticleSectionMotion>
 
-      <div className="flex flex-wrap gap-4 text-sm font-medium">
-        <Link
-          href="/"
-          className="text-emerald-700 hover:underline dark:text-emerald-400"
-        >
-          Full salary table →
-        </Link>
-        <Link
-          href="/articles"
-          className="text-emerald-700 hover:underline dark:text-emerald-400"
-        >
-          All articles →
-        </Link>
-        <Link
-          href="/expiring"
-          className="text-emerald-700 hover:underline dark:text-emerald-400"
-        >
-          Expiring contracts →
-        </Link>
-      </div>
+      <ArticleRelatedLinksMotion />
     </article>
   );
 }
