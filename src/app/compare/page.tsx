@@ -3,9 +3,8 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { CompareColumn } from "@/components/CompareColumn";
 import { CompareSummary } from "@/components/CompareSummary";
-import { CompareSwapButton } from "@/components/CompareSwapButton";
+import { CompareToolbar } from "@/components/compare/CompareToolbar";
 import { PageHeader } from "@/components/PageHeader";
-import { ComparePicker } from "@/components/ComparePicker";
 import { StateMessage } from "@/components/StateMessage";
 import { pageTitleFull } from "@/lib/brand";
 import { siteUrl } from "@/lib/site-url";
@@ -56,12 +55,7 @@ async function CompareSection({
 
   return (
     <>
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end">
-        <div className="min-w-0 flex-1">
-          <ComparePicker players={options} slugA={slugA} slugB={slugB} />
-        </div>
-        <CompareSwapButton slugA={slugA} slugB={slugB} />
-      </div>
+      <CompareToolbar players={options} slugA={slugA} slugB={slugB} />
       {samePlayer ? (
         <div className="mt-6">
           <StateMessage
@@ -95,7 +89,7 @@ export default function ComparePage({
       <PageHeader
         title="Compare player salaries"
         subtitle="Side-by-side wages, contracts, and 2024-25 stats when on file."
-        hint="Share the URL to link directly to a pair — query params a and b are player slugs."
+        hint="Pick two players, then use Share comparison link to copy a direct URL."
         breadcrumbs={[{ label: "Salaries", href: "/" }, { label: "Compare" }]}
       />
       <Suspense fallback={<div className="h-72 animate-pulse rounded-xl bg-zinc-100" />}>
