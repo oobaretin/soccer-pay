@@ -1,0 +1,48 @@
+/* Motion tokens — reuse in CSS transitions and mirror in src/lib/motion.ts */
+
+:root {
+  --duration-instant: 120ms;
+  --duration-fast: 200ms;
+  --duration-base: 320ms;
+  --duration-slow: 480ms;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --section-gap: 1.5rem;
+  --section-gap-lg: 2.5rem;
+
+  /* Pulse feedback (success actions — Step 1+) */
+  --pulse-scale: 1.02;
+  --pulse-glow: 0 0 0 3px color-mix(in srgb, var(--gold, #c9a227) 35%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-instant: 1ms;
+    --duration-fast: 1ms;
+    --duration-base: 1ms;
+    --duration-slow: 1ms;
+    --pulse-scale: 1;
+    --pulse-glow: none;
+  }
+}
+
+/* Step 1: home hero stages focus — dim chrome until user engages */
+header [data-site-chrome] {
+  transition: opacity var(--duration-base) var(--ease-out-expo);
+}
+
+body:has([data-home-stage="active"]) header [data-site-chrome] {
+  opacity: 0.38;
+}
+
+[data-home-secondary] {
+  transition:
+    opacity var(--duration-base) var(--ease-out-expo),
+    filter var(--duration-base) var(--ease-out-expo);
+}
+
+body:has([data-home-stage="active"]) [data-home-secondary] {
+  opacity: 0.52;
+  filter: saturate(0.88);
+}

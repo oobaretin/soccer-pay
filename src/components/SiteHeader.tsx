@@ -9,7 +9,7 @@ export function SiteHeader() {
     <header className="relative border-b border-zinc-200 bg-white text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
         <SiteLogo variant="header" />
-        <div className="flex items-center gap-1 sm:gap-2">
+        <div className="flex items-center gap-1 sm:gap-2" data-site-chrome>
           <nav
             className="hidden flex-wrap gap-1 text-sm md:flex"
             aria-label="Primary"

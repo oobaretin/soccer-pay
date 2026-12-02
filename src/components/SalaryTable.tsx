@@ -200,6 +200,7 @@ function SalaryTableInner({ rows, urlBasePath = "/" }: Props) {
             Search players or clubs
           </span>
           <input
+            id="salary-search"
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}

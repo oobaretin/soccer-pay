@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { HomePageClient } from "@/components/home/HomePageClient";
 import { LeagueSalarySection } from "@/components/LeagueSalarySection";
-import { PageHeader } from "@/components/PageHeader";
 import { DEFAULT_TITLE, SITE_TAGLINE } from "@/lib/brand";
 import { getSiteUrl } from "@/lib/site-url";
 
@@ -39,19 +39,12 @@ function TableSkeleton() {
 
 export default function HomePage() {
   return (
-    <div className="space-y-6">
-      <PageHeader
-        title={
-          <>
-            Football player <em>salaries</em> 2026
-          </>
-        }
-        subtitle={SITE_TAGLINE}
-        hint="Pick a league, then open any player for sources and contract detail."
-      />
-      <Suspense fallback={<TableSkeleton />}>
-        <LeagueSalarySection />
-      </Suspense>
-    </div>
+    <HomePageClient
+      salarySection={
+        <Suspense fallback={<TableSkeleton />}>
+          <LeagueSalarySection />
+        </Suspense>
+      }
+    />
   );
 }
